@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Calculadora de Troco</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0047ff, #00b3ff);
+    font-family: Arial, sans-serif;
+}
+
+.calc {
+    background: #001a66;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 25px #ffe600;
+    width: 300px;
+}
+
+h2 {
+    text-align: center;
+    color: #ffe600;
+    margin-bottom: 10px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 8px;
+    font-size: 18px;
+    border: none;
+    border-radius: 5px;
+    outline: none;
+}
+
+.display {
+    background: #000;
+    color: #ffe600;
+    text-align: right;
+    font-size: 22px;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+button {
+    padding: 15px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #003cff;
+    color: #ffe600;
+    box-shadow: 0 0 8px #ffe600;
+}
+
+button:hover {
+    background: #0059ff;
+}
+
+.operador {
+    background: #002bb8;
+}
+
+.igual {
+    grid-column: span 4;
+    background: #ffe600;
+    color: #000;
+    font-weight: bold;
+}
+
+.resultado {
+    margin-top: 10px;
+    text-align: center;
+    color: #ffe600;
+    font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calc">
+    <h2>Troco</h2>
+
+    <input id="compra" placeholder="Valor da compra">
+    <input id="pago" placeholder="Valor pago">
+    <input class="display" id="display" disabled>
+
+    <div class="buttons">
+        <button onclick="add('7')">7</button>
+        <button onclick="add('8')">8</button>
+        <button onclick="add('9')">9</button>
+        <button class="operador" onclick="add('/')">÷</button>
+
+        <button onclick="add('4')">4</button>
+        <button onclick="add('5')">5</button>
+        <button onclick="add('6')">6</button>
+        <button class="operador" onclick="add('*')">×</button>
+
+        <button onclick="add('1')">1</button>
+        <button onclick="add('2')">2</button>
+        <button onclick="add('3')">3</button>
+        <button class="operador" onclick="add('+')">+</button>
+
+        <button onclick="add('0')">0</button>
+        <button onclick="add('.')">.</button>
+        <button onclick="limpar()">C</button>
+        <button class="operador" onclick="add('-')">−</button>
+
+        <button class="igual" onclick="calcular()">=</button>
+    </div>
+
+    <div class="resultado" id="resultado"></div>
+</div>
+
+<script>
+let display = document.getElementById("display");
+
+function add(valor) {
+    display.value += valor;
+}
+
+function limpar() {
+    display.value = "";
+    document.getElementById("resultado").innerText = "";
+}
+
+function calcular() {
+    let compra = parseFloat(document.getElementById("compra").value);
+    let pago = parseFloat(document.getElementById("pago").value);
+
+    if (isNaN(compra) || isNaN(pago)) {
+        document.getElementById("resultado").innerText = "Preencha os valores!";
+        return;
+    }
+
+    let troco = Math.round((pago - compra) * 100) / 100;
+
+    if (troco < 0) {
+        document.getElementById("resultado").innerText = "Dinheiro insuficiente!";
+    } else {
+        document.getElementById("resultado").innerText = "Troco: R$ " + troco.toFixed(2);
+    }
+}
+</script>
+
+</body>
+      </html>
